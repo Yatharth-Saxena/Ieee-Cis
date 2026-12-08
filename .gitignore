@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# TypeScript incremental cache
+*.tsbuildinfo
+
+# Local agent / editor tooling
+.agents/
+.gemini/
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Unrelated local workspace files
+Certificate of completion*.pdf
+gemini_generated_video_*.mp4
+questions.pdf

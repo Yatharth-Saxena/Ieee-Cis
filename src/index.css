@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Merriweather", ui-serif, Georgia, serif;
+  --color-canvas: #000B1A;
+  --color-navy: #001B3A;
+  --color-ieee-blue: #00629B;
+  --color-cis-cyan: #0096D6;
+  --color-ice-cyan: #7DD3FC;
+  --color-accent: #F26419;
+}
+
+@layer base {
+  html {
+    background-color: #000B1A;
+    color: #F4F7FA;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(125, 211, 252, 0.35) #000D1F;
+  }
+
+  body {
+    background-color: #000B1A;
+    color: #F4F7FA;
+    overflow-x: hidden;
+    caret-color: #F26419;
+  }
+
+  ::selection {
+    background-color: rgba(0, 150, 214, 0.32);
+    color: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #000B1A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(125, 211, 252, 0.28);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(125, 211, 252, 0.48);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Continuous edge-to-edge rich midnight-navy silk canvas (no background-attachment: fixed repaint stall) */
+.midnight-silk-canvas {
+  background-color: #000B1A;
+  background-image: url("/assets/bg-midnight-silk.png");
+  background-size: 1080px 1080px;
+  background-position: top left;
+  background-repeat: repeat;
+}
+
+/* True Liquid Lens Glass surface system */
+.liquid-lens-glass {
+  --mouse-x: 50%;
+  --mouse-y: 25%;
+  --lens-active: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 52%,
+    rgba(0, 150, 214, 0.08) 100%
+  );
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(125, 211, 252, 0.22),
+    0 16px 40px -10px rgba(0, 8, 20, 0.65);
+  transition:
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-lens-glass:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 1.8px rgba(255, 255, 255, 0.56),
+    inset 0 -1px 2.5px rgba(125, 211, 252, 0.34),
+    0 20px 46px -10px rgba(0, 8, 20, 0.78);
+}
+
+.liquid-lens-navy {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 40, 85, 0.56) 0%,
+    rgba(0, 22, 52, 0.45) 55%,
+    rgba(0, 150, 214, 0.14) 100%
+  );
+}
+
+/* Subtle SVG lens displacement layer hugging perimeter rim */
+.liquid-lens-refract-edge {
+  border: 2px solid rgba(125, 211, 252, 0.14);
+  background: radial-gradient(
+    120% 95% at 50% 0%,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 58%,
+    rgba(125, 211, 252, 0.06) 100%
+  );
+  filter: url(#liquid-lens-refraction);
+  opacity: 0.75;
+}
+
+/* Live pointer-tracking radial lens specular highlight */
+.liquid-glass-sheen {
+  opacity: calc(0.28 + var(--lens-active) * 0.72);
+  background: radial-gradient(
+    240px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.22),
+    rgba(125, 211, 252, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 240ms ease-out;
+}
+
+/* Subtle top-edge chromatic light sweep on hover */
+.liquid-edge-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 25%,
+    rgba(125, 211, 252, 0.75) 50%,
+    rgba(255, 255, 255, 0.28) 75%,
+    transparent 100%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
+  transition:
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms ease;
+}
+
+.group\/lens:hover > .liquid-edge-shimmer {
+  transform: translateX(110%);
+  opacity: 1;
+}
+
+/* Glossy Coral-Amber CTA with optical bevel & liquid light sweep */
+.cta-liquid-coral {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FF7A30 0%, #F26419 55%, #D94E08 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52),
+    inset 0 -1.5px 2px rgba(110, 28, 0, 0.42),
+    0 10px 26px -6px rgba(242, 100, 25, 0.5);
+  transition:
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 220ms ease;
+}
+
+.cta-liquid-coral::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 48%,
+    rgba(255, 255, 255, 0.08) 58%,
+    transparent 75%
+  );
+  transform: translateX(-125%);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group\/btn:hover .cta-liquid-coral::after,
+.cta-liquid-coral:hover::after {
+  transform: translateX(125%);
+}
+
+.group\/btn:hover .cta-liquid-coral,
+.cta-liquid-coral:hover {
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.68),
+    inset 0 -1.5px 2px rgba(110, 28, 0, 0.48),
+    0 16px 36px -6px rgba(242, 100, 25, 0.7);
+}
+
+/* Full desktop OS cursor replacement across all elements (preserves text caret on form fields) */
+html.precision-cursor,
+html.precision-cursor * {
+  cursor: none !important;
+}
+
+html.precision-cursor input,
+html.precision-cursor textarea,
+html.precision-cursor select,
+html.precision-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* Marquee infinite animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Soft transparent horizontal marquee fade mask (dissolves smoothly into silk weave) */
+.marquee-edge-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+/* 3D flip utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation-duration: 75s;
+  }
+}
